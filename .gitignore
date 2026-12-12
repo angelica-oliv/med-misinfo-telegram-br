@@ -1,0 +1,34 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Large Datasets (hosted on REDU Unicamp doi:10.25824/redu/5JIVDT)
+*.jsonl
+*.parquet
+*.csv
+data/
+
+# Model Checkpoints & HuggingFace Caches
+outputs/bertimbau_medication_fake_news_detector/
+outputs_*/model/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.npz
+*.npy
+
+# SLURM runtime logs
+slurm_logs/
+*.out
+*.err
+
+# macOS system files
+.DS_Store
