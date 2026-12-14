@@ -1,0 +1,76 @@
+{
+  "experiment": "tiebreak",
+  "train_source": "Tiebreak (Gemini∩MedGemma + Nemotron-3 Ultra 550B)",
+  "validation_dataset": "Fake.br-Health",
+  "train_samples": 101611,
+  "train_label_counts": {
+    "0": 61133,
+    "1": 40478
+  },
+  "val_samples": 445,
+  "test_samples": 1040,
+  "final_val_metrics": {
+    "Experiment": "BERTimbau_tiebreak_ValFakeBR",
+    "Profile": "RECOD_CLUSTER_FULL",
+    "Model": "neuralmind/bert-base-portuguese-cased",
+    "Accuracy": 0.7702,
+    "Precision": 0.7901,
+    "Recall": 0.7702,
+    "F1-Score": 0.6824,
+    "ROC-AUC": 0.7426
+  },
+  "fake_br_test_metrics": {
+    "n_samples": 1040,
+    "accuracy": 0.7701923076923077,
+    "f1_macro": 0.4798596273889815,
+    "precision_macro": 0.8130743525480367,
+    "recall_macro": 0.5228321630390081,
+    "f1_fake_class": 0.09125475285171103,
+    "precision_fake_class": 0.8571428571428571,
+    "recall_fake_class": 0.04819277108433735,
+    "roc_auc": 0.7425834818413984,
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        12,
+        237
+      ],
+      [
+        2,
+        789
+      ]
+    ]
+  },
+  "calibrated_threshold": 0.005,
+  "fake_br_test_metrics_calibrated": {
+    "n_samples": 1040,
+    "accuracy": 0.7951923076923076,
+    "f1_macro": 0.6333172768941219,
+    "precision_macro": 0.7437234042553191,
+    "recall_macro": 0.6163186246883869,
+    "f1_fake_class": 0.38968481375358166,
+    "precision_fake_class": 0.68,
+    "recall_fake_class": 0.27309236947791166,
+    "roc_auc": 0.7425834818413984,
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        68,
+        181
+      ],
+      [
+        32,
+        759
+      ]
+    ]
+  },
+  "telegram_inference_samples": 161053,
+  "telegram_pred_fake_rate": 0.5994920926651475,
+  "telegram_mean_fake_prob": 0.5986328125
+}

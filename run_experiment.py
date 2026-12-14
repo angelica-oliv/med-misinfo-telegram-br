@@ -115,6 +115,7 @@ def run_bertimbau_experiment(
     health_only_fake_br: bool = True,
     max_per_class: int | None = 5000,
     min_confidence: float = 0.0,
+    allowed_ids_file: str | None = None,
     use_class_weights: bool = True,
     mode: str = "auto",
     seed: int = SEED,
@@ -170,6 +171,22 @@ def run_bertimbau_experiment(
         raise ValueError(
             f"Unknown experiment={experiment!r}. Use 'anchors', 'gemini', 'medgemma', 'qwen25', 'consensus', or 'tiebreak'."
         )
+
+    if allowed_ids_file:
+        allowed_path = Path(allowed_ids_file)
+        if allowed_path.suffix == ".parquet":
+            allowed_ids = set(pd.read_parquet(allowed_path)["message_id"].astype(str))
+        else:
+            allowed_ids = {
+                line.strip()
+                for line in allowed_path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            }
+        if "message_id" not in train_df.columns:
+            raise KeyError(f"train_df for {exp_key!r} does not contain 'message_id' column required for --allowed-ids-file")
+        before_n = len(train_df)
+        train_df = train_df[train_df["message_id"].astype(str).isin(allowed_ids)].reset_index(drop=True)
+        print(f"[{exp_key}] Aligned ID filter ({allowed_ids_file}): {before_n:,} -> {len(train_df):,} training samples")
 
     # Save 10 Fake + 10 Real training examples for qualitative audit in notebooks
     audit_parts = [
@@ -321,6 +338,7 @@ def main() -> None:
     parser.add_argument("--all-fake-br", action="store_true", help="Use all Fake.br articles instead of health-filtered only")
     parser.add_argument("--max-per-class", type=int, default=0, help="0 = use all available balanced examples")
     parser.add_argument("--min-confidence", type=float, default=0.0)
+    parser.add_argument("--allowed-ids-file", default=None, help="Optional parquet/txt with message_id whitelist for exact cross-experiment alignment")
     parser.add_argument("--no-class-weights", action="store_true")
     parser.add_argument("--mode", choices=["auto", "local", "cluster"], default="cluster")
     args = parser.parse_args()
@@ -334,6 +352,7 @@ def main() -> None:
         health_only_fake_br=not args.all_fake_br,
         max_per_class=args.max_per_class if args.max_per_class > 0 else None,
         min_confidence=args.min_confidence,
+        allowed_ids_file=args.allowed_ids_file,
         use_class_weights=not args.no_class_weights,
         mode=args.mode,
     )

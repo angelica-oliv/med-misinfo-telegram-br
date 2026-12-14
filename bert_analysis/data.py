@@ -346,7 +346,8 @@ def load_llm_labeled_corpus(
     df = df.sample(frac=1.0, random_state=seed).reset_index(drop=True)
     counts = df["label"].value_counts().to_dict()
     print(f"Loaded LLM-labeled train set from {parquet_path}: {len(df):,} samples | labels={counts}")
-    return df[["text", "label", "source"]] if "source" in df.columns else df.assign(source=parquet_path)[["text", "label", "source"]]
+    keep = (["message_id"] if "message_id" in df.columns else []) + ["text", "label", "source"]
+    return df[keep] if "source" in df.columns else df.assign(source=parquet_path)[keep]
 
 
 def load_llm_consensus_corpus(
@@ -415,7 +416,7 @@ def load_llm_consensus_corpus(
     counts = merged["label"].value_counts().to_dict()
     tag = "3-Way (Gemini == MedGemma == Qwen2.5)" if df_q is not None else "2-Way (Gemini == MedGemma)"
     print(f"Loaded LLM Consensus {tag} train set: {len(merged):,} samples | labels={counts}")
-    keep = ["text", "label", "source"] + [
+    keep = ["message_id", "text", "label", "source"] + [
         c for c in (
             "llm_disinfo_type_gemini", "llm_rationale_gemini",
             "llm_disinfo_type_medgemma", "llm_rationale_medgemma",
@@ -476,7 +477,7 @@ def load_llm_tiebreak_corpus(
     counts = merged["label"].value_counts().to_dict()
     src_counts = merged["source"].value_counts().to_dict()
     print(f"Loaded LLM Tiebreak (Gemini∩MedGemma + Nemotron-3 Ultra) train set: {len(merged):,} samples | labels={counts} | sources={src_counts}")
-    keep = ["text", "label", "source"] + [
+    keep = ["message_id", "text", "label", "source"] + [
         c for c in ("llm_disinfo_type_tiebreak", "llm_rationale_tiebreak") if c in merged.columns
     ]
     return merged[keep]
