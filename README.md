@@ -26,13 +26,9 @@ This repository contains the complete pipeline for labeling, analyzing, and dist
 ```text
 bert_medication_analysis/
 ├── bert_analysis/                              # Core Python package (data, labeling, modeling, evaluation)
-├── 01_exp_anchors_bertimbau.ipynb              # Exp 1: Heuristic anchors -> BERTimbau
-├── 02_exp_gemini_bertimbau.ipynb               # Exp 2: Gemini 3.5 Flash-Lite -> BERTimbau
-├── 03_exp_medgemma_bertimbau.ipynb             # Exp 3: MedGemma 27B -> BERTimbau
-├── 04_exp_qwen25_bertimbau.ipynb               # Exp 4: Qwen2.5 32B -> BERTimbau
-├── 05_exp_consensus_3way_bertimbau.ipynb       # Exp 5: 3-Way Consensus -> BERTimbau
-├── 06_exp_tiebreak_nemotron_bertimbau.ipynb    # Exp 6: Nemotron-3 Ultra Tie-Break -> BERTimbau
-├── 07_final_comparison_all_experiments.ipynb   # Final cross-experiment comparison & qualitative rationales
+├── experiments/
+│   ├── v0_exploratory/                         # Initial exploratory BERT/RoBERTa notebooks
+│   └── v1_unaligned/                           # Round 1: 6 BERTimbau experiments + final comparison (01..07)
 ├── extract_medications_subset.py               # Streaming JSONL -> Parquet subset extractor
 ├── label_with_llm.py                           # Multi-LLM labeling & tie-breaking CLI
 ├── run_experiment.py                           # Unified BERTimbau training & evaluation CLI
