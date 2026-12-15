@@ -303,10 +303,10 @@ def build_telegram_anchor_corpus(
         cap = min(cap, int(max_per_class))
 
     records = []
-    for txt in df_fake["clean_text"].sample(n=cap, random_state=seed):
-        records.append({"text": txt, "label": 0, "source": "Telegram-Disinfo-Anchor"})
-    for txt in df_real["clean_text"].sample(n=cap, random_state=seed):
-        records.append({"text": txt, "label": 1, "source": "Telegram-Clinical-Anchor"})
+    for _, row in df_fake.sample(n=cap, random_state=seed).iterrows():
+        records.append({"message_id": str(row["message_id"]), "text": row["clean_text"], "label": 0, "source": "Telegram-Disinfo-Anchor"})
+    for _, row in df_real.sample(n=cap, random_state=seed).iterrows():
+        records.append({"message_id": str(row["message_id"]), "text": row["clean_text"], "label": 1, "source": "Telegram-Clinical-Anchor"})
 
     df_out = (
         pd.DataFrame(records)

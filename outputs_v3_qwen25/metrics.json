@@ -1,0 +1,76 @@
+{
+  "experiment": "qwen25",
+  "train_source": "data/llm_labeled_hf_Qwen_Qwen2.5-32B-Instruct.parquet",
+  "validation_dataset": "Fake.br-Health",
+  "train_samples": 100349,
+  "train_label_counts": {
+    "0": 56136,
+    "1": 44213
+  },
+  "val_samples": 445,
+  "test_samples": 1040,
+  "final_val_metrics": {
+    "Experiment": "BERTimbau_qwen25_ValFakeBR",
+    "Profile": "RECOD_CLUSTER_FULL",
+    "Model": "neuralmind/bert-base-portuguese-cased",
+    "Accuracy": 0.776,
+    "Precision": 0.7582,
+    "Recall": 0.776,
+    "F1-Score": 0.7092,
+    "ROC-AUC": 0.6716
+  },
+  "fake_br_test_metrics": {
+    "n_samples": 1040,
+    "accuracy": 0.7759615384615385,
+    "f1_macro": 0.5345361785174386,
+    "precision_macro": 0.7350176543563317,
+    "recall_macro": 0.550015485456364,
+    "f1_fake_class": 0.19931271477663232,
+    "precision_fake_class": 0.6904761904761905,
+    "recall_fake_class": 0.11646586345381527,
+    "roc_auc": 0.6715687021156687,
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        29,
+        220
+      ],
+      [
+        13,
+        778
+      ]
+    ]
+  },
+  "calibrated_threshold": 0.03,
+  "fake_br_test_metrics_calibrated": {
+    "n_samples": 1040,
+    "accuracy": 0.7548076923076923,
+    "f1_macro": 0.6500575979858518,
+    "precision_macro": 0.6570574241723386,
+    "recall_macro": 0.6448067871993663,
+    "f1_fake_class": 0.4585987261146497,
+    "precision_fake_class": 0.4864864864864865,
+    "recall_fake_class": 0.43373493975903615,
+    "roc_auc": 0.6715687021156687,
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        108,
+        141
+      ],
+      [
+        114,
+        677
+      ]
+    ]
+  },
+  "telegram_inference_samples": 161053,
+  "telegram_pred_fake_rate": 0.5622559033361688,
+  "telegram_mean_fake_prob": 0.560546875
+}

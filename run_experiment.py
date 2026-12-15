@@ -116,6 +116,7 @@ def run_bertimbau_experiment(
     max_per_class: int | None = 5000,
     min_confidence: float = 0.0,
     allowed_ids_file: str | None = None,
+    tiebreak_pair: str = "gemini_medgemma",
     use_class_weights: bool = True,
     mode: str = "auto",
     seed: int = SEED,
@@ -160,9 +161,13 @@ def run_bertimbau_experiment(
             seed=seed,
         )
     elif exp_key == "tiebreak":
+        if tiebreak_pair == "medgemma_qwen25":
+            pa_pq, pb_pq = DEFAULT_SOURCE_PATHS["medgemma"], DEFAULT_SOURCE_PATHS["qwen25"]
+        else:
+            pa_pq, pb_pq = DEFAULT_SOURCE_PATHS["gemini"], DEFAULT_SOURCE_PATHS["medgemma"]
         train_df = load_llm_tiebreak_corpus(
-            gemini_parquet=DEFAULT_SOURCE_PATHS["gemini"],
-            medgemma_parquet=DEFAULT_SOURCE_PATHS["medgemma"],
+            gemini_parquet=pa_pq,
+            medgemma_parquet=pb_pq,
             tiebreak_parquet=labeled_parquet or DEFAULT_SOURCE_PATHS["tiebreak"],
             max_per_class=max_per_class,
             seed=seed,
@@ -339,6 +344,7 @@ def main() -> None:
     parser.add_argument("--max-per-class", type=int, default=0, help="0 = use all available balanced examples")
     parser.add_argument("--min-confidence", type=float, default=0.0)
     parser.add_argument("--allowed-ids-file", default=None, help="Optional parquet/txt with message_id whitelist for exact cross-experiment alignment")
+    parser.add_argument("--tiebreak-pair", choices=["gemini_medgemma", "medgemma_qwen25"], default="gemini_medgemma")
     parser.add_argument("--no-class-weights", action="store_true")
     parser.add_argument("--mode", choices=["auto", "local", "cluster"], default="cluster")
     args = parser.parse_args()
@@ -353,6 +359,7 @@ def main() -> None:
         max_per_class=args.max_per_class if args.max_per_class > 0 else None,
         min_confidence=args.min_confidence,
         allowed_ids_file=args.allowed_ids_file,
+        tiebreak_pair=args.tiebreak_pair,
         use_class_weights=not args.no_class_weights,
         mode=args.mode,
     )
