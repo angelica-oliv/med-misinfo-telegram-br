@@ -92,7 +92,15 @@ def compute_detailed_metrics(
 
 
 def find_optimal_threshold(y_true: np.ndarray, fake_probs: np.ndarray) -> float:
-    """Select threshold on Fake.br validation set maximizing macro-F1 (Fake=0 when P(Fake)>=thr)."""
+    """Select threshold on Fake.br validation set maximizing macro-F1 (Fake=0 when P(Fake)>=thr).
+
+    Post-hoc threshold calibration on a held-out validation set is standard for
+    miscalibrated neural classifiers and F1 optimization under domain shift:
+    - Guo et al. (2017), "On Calibration of Modern Neural Networks", ICML 2017
+      (https://arxiv.org/abs/1706.04599).
+    - Lipton, Elkan & Naryanaswamy (2014), "Optimal Thresholding of Classifiers
+      to Maximize F1 Measure", ECML PKDD 2014 (https://arxiv.org/abs/1402.1892).
+    """
     candidates = [0.005, 0.01, 0.015, 0.02, 0.03, 0.05, 0.08, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70]
     best_thr, best_f1 = 0.50, -1.0
     for thr in candidates:
